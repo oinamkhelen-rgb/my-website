@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Glow &amp; Go — Makeup Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{
+      --bg:#fff; --card:#ffffff; --muted:#666; --accent:#d63384; --accent-2:#ffb4d1; --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:linear-gradient(180deg,#fff 0%, #fffafa 100%);color:#222}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:transparent}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center;padding:40px 6vw}
+    .hero h1{font-size:40px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-ghost{background:transparent;border:2px solid #eee}
+    .card{background:var(--card);padding:16px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,0.06)}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:28px 6vw}
+    .product{border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+    .product img{width:100%;height:220px;object-fit:cover}
+    .product .info{padding:12px}
+    .price{color:var(--accent);font-weight:700}
+    .gallery{display:flex;gap:10px;padding:0 6vw 30px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 6vw 40px}
+    footer{padding:26px 6vw;border-top:1px solid #eee;color:var(--muted)}
+
+    /* responsive */
+    @media(max-width:920px){
+      .hero{grid-template-columns:1fr;text-align:center}
+      .product-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{flex-direction:column}
+      .two-col{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      .product-grid{grid-template-columns:1fr}
+      header{padding:12px}
+      .hero h1{font-size:28px}
+    }
+
+    /* small utilities */
+    .center{display:flex;align-items:center;justify-content:center}
+    .tag{padding:6px 8px;background:#fff;border-radius:999px;border:1px solid #f0f0f0;font-weight:600}
+
+    /* modal */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center}
+    .modal .imgwrap{max-width:90%;max-height:85%}
+    .modal img{width:100%;height:auto;border-radius:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">G&amp;G</div>
+      <div>
+        <div style="font-weight:700">Glow &amp; Go</div>
+        <div style="font-size:12px;color:var(--muted)">Beauty • Makeup • Studio</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="tag">New arrivals • 2025</div>
+      <h1>Makeup that lasts — effortless glamour</h1>
+      <p>Discover cruelty-free cosmetics crafted for every skin tone. From long-wear foundations to vibrant lip shades — find your glow.</p>
+      <div class="cta">
+        <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Bestsellers</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Makeup Session</button>
+      </div>
+      <div style="margin-top:18px;color:var(--muted);font-size:13px">Free shipping on orders over ₹999</div>
+    </div>
+    <div class="card center">
+      <!-- replace the image src with your product or model photo -->
+      <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Makeup sample" style="width:100%;border-radius:10px;object-fit:cover">
+    </div>
+  </section>
+
+  <section id="products">
+    <h2 style="padding:0 6vw">Popular Products</h2>
+    <div class="product-grid">
+      <div class="product card">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Foundation">
+        <div class="info">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Silk Matte Foundation</div>
+            <div class="price">₹899</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-top:8px">Buildable coverage • 24h wear</div>
+        </div>
+      </div>
+
+      <div class="product card">
+        <img src="https://images.unsplash.com/photo-1617133556736-3b7de2b3f6f5?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Lipstick">
+        <div class="info">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Velvet Lip Tint</div>
+            <div class="price">₹499</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-top:8px">Smudge-proof • Hydrating</div>
+        </div>
+      </div>
+
+      <div class="product card">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Blush">
+        <div class="info">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Glow Blush</div>
+            <div class="price">₹399</div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-top:8px">Soft-focus finish • Vegan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2 style="padding:0 6vw">Lookbook</h2>
+    <div class="gallery" style="padding:8px 6vw 28px">
+      <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Look 1" onclick="openModal(this.src)">
+      <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Look 2" onclick="openModal(this.src)">
+      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Look 3" onclick="openModal(this.src)">
+    </div>
+  </section>
+
+  <section id="about" style="padding:0 6vw 30px">
+    <div class="two-col">
+      <div class="card">
+        <h3>About Glow &amp; Go</h3>
+        <p style="color:var(--muted)">We're a small studio focused on clean, long-lasting cosmetics and personalised makeup services. Our team mixes modern trends with classic techniques to make your beauty routine effortless.</p>
+        <ul style="color:var(--muted)">
+          <li>100% cruelty-free</li>
+          <li>Made with safe, high-quality ingredients</li>
+          <li>Inclusive shade range</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Services</h3>
+        <p style="color:var(--muted)">Bridal makeup, photoshoot looks, and one-on-one tutorials. Prices available on request.</p>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <div class="tag">Bridal</div>
+          <div class="tag">Photoshoot</div>
+          <div class="tag">Makeup Class</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding:0 6vw 40px">
+    <div class="card" style="max-width:760px;margin:0 auto;padding:20px">
+      <h3>Contact &amp; Bookings</h3>
+      <form onsubmit="event.preventDefault();alert('Thanks — we will contact you!')">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <input type="text" placeholder="Your name" required style="padding:10px;border-radius:8px;border:1px solid #eee">
+          <input type="email" placeholder="Email" required style="padding:10px;border-radius:8px;border:1px solid #eee">
+        </div>
+        <input type="tel" placeholder="Phone" style="width:100%;margin-top:12px;padding:10px;border-radius:8px;border:1px solid #eee">
+        <textarea placeholder="Message / preferred date" style="width:100%;margin-top:12px;padding:10px;border-radius:8px;border:1px solid #eee"></textarea>
+        <div style="margin-top:12px;text-align:right">
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+      <div>© Glow &amp; Go 2025 • Made with ♥</div>
+      <div style="display:flex;gap:12px">
+        <a href="#" style="text-decoration:none;color:var(--muted)"><i class="fab fa-instagram"></i></a>
+        <a href="#" style="text-decoration:none;color:var(--muted)"><i class="fab fa-facebook"></i></a>
+        <a href="https://youtube.com/@abh891?si=ZHz4ae7OvooNj3iE" style="text-decoration:none;color:var(--muted)"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" onclick="closeModal()">
+    <div class="imgwrap"><img id="modalImg" src="" alt=""></div>
+  </div>
+
+  <script>
+    function openModal(src){
+      const m = document.getElementById('modal');
+      document.getElementById('modalImg').src = src;
+      m.style.display = 'flex';
+    }
+    function closeModal(){ document.getElementById('modal').style.display = 'none'; }
+  </script>
+</body>
+</html>
